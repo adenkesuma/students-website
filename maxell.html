@@ -1,0 +1,569 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Maxell | Haikyuu!! · 排球!! 魂のポートフォリオ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ----------------------------------------------
+            HAIKYUU!! THEME - Court Orange & Yellow, Dynamic Volleyball Spirit
+        ------------------------------------------------ */
+        body {
+            background: linear-gradient(145deg, #f2691a 0%, #fca61c 100%);
+            font-family: 'Poppins', 'Segoe UI', 'Noto Sans JP', system-ui, -apple-system, 'Inter', sans-serif;
+            color: #2c1a0e;
+            scroll-behavior: smooth;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* volleyball net pattern overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: repeating-linear-gradient(90deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 2px, transparent 2px, transparent 12px),
+                              repeating-linear-gradient(0deg, rgba(255,215,130,0.2) 0px, rgba(255,215,130,0.2) 2px, transparent 2px, transparent 18px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* flying volleyball animation (背景のボール) */
+        @keyframes flyBall {
+            0% { transform: translateX(-20%) translateY(10vh) rotate(0deg); opacity: 0.2; }
+            50% { transform: translateX(50vw) translateY(-5vh) rotate(180deg); opacity: 0.5; }
+            100% { transform: translateX(120vw) translateY(20vh) rotate(360deg); opacity: 0; }
+        }
+
+        .fly-ball {
+            position: fixed;
+            font-size: 2.2rem;
+            opacity: 0.25;
+            pointer-events: none;
+            z-index: 1;
+            animation: flyBall 8s linear infinite;
+        }
+
+        .fly-ball:nth-child(1) { top: 20%; left: -5%; animation-duration: 10s; animation-delay: 0s; font-size: 2rem;}
+        .fly-ball:nth-child(2) { top: 70%; left: -10%; animation-duration: 13s; animation-delay: 2s; font-size: 2.8rem;}
+        .fly-ball:nth-child(3) { top: 40%; left: -8%; animation-duration: 9s; animation-delay: 4.5s; font-size: 2.2rem;}
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 2rem 1.5rem;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* section titles — inspired by Haikyuu banner */
+        .section-title {
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #cc3b00, #f9a01b, #ffd966);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 2rem;
+            border-left: 8px solid #ff7700;
+            padding-left: 1.2rem;
+            font-family: 'Montserrat', 'Poppins', sans-serif;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .section-title:hover {
+            transform: translateX(8px);
+        }
+        .section-title::before {
+            content: "🏐";
+            font-size: 2rem;
+            filter: drop-shadow(0 2px 2px #e65100);
+        }
+
+        /* Card base — court vibe, jump animation */
+        .card {
+            background: rgba(255, 248, 235, 0.96);
+            backdrop-filter: blur(2px);
+            border-radius: 32px;
+            padding: 1.8rem;
+            box-shadow: 0 18px 28px -12px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-bottom: 5px solid #ff8400;
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* receive / jump hover effect */
+        .card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 28px 35px -12px #d35400b3;
+            border-bottom-color: #ff5500;
+            background: #fffaf2;
+        }
+
+        /* 3 GRID sections (hobbies, achievements, electives) */
+        .grid-three {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 2rem;
+        }
+
+        /* identity section - team profile card style */
+        .identity-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            background: rgba(255, 240, 210, 0.95);
+            border-radius: 48px;
+            padding: 2rem 2.5rem;
+            border: 2px solid #ffa133;
+            box-shadow: 0 20px 30px -10px #b34100;
+            transition: all 0.3s;
+            animation: bounceIn 0.65s ease-out;
+        }
+
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.96) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .identity-grid:hover {
+            transform: scale(1.01);
+            box-shadow: 0 25px 40px -12px #ff7b2c;
+            border-color: #ff9f40;
+        }
+
+        .identity-avatar {
+            flex: 1;
+            min-width: 160px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* volleyball jersey badge */
+        .volley-badge {
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle at 30% 30%, #f77f2e, #cc3f00);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 2.8rem;
+            color: white;
+            box-shadow: 0 12px 22px #ff6f2e70;
+            border: 3px solid #ffe5b4;
+            transition: all 0.3s;
+        }
+
+        .volley-badge span {
+            font-size: 1rem;
+            background: #ffdc97;
+            color: #c54100;
+            padding: 0.2rem 0.7rem;
+            border-radius: 40px;
+            margin-top: 6px;
+        }
+
+        .volley-badge:hover {
+            transform: rotate(5deg) scale(1.05);
+            box-shadow: 0 0 25px #ff8c42;
+        }
+
+        .identity-details h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #d44500, #fd9e2b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .info-tag {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0 0.8rem;
+        }
+
+        .pill {
+            background: #fff0df;
+            padding: 0.5rem 1.4rem;
+            border-radius: 100px;
+            font-weight: 600;
+            color: #bd4a00;
+            border-left: 4px solid #ffa437;
+            transition: all 0.2s;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .pill:hover {
+            background: #ffe1c4;
+            transform: translateY(-3px);
+            border-left-color: #ff6a00;
+        }
+
+        /* Character card like a manga panel */
+        .character-card {
+            background: #fff5e8;
+            border-radius: 36px;
+            padding: 2rem;
+            border-right: 8px solid #ff8822;
+            border-bottom: 2px solid #ffbc6e;
+            transition: 0.25s;
+            box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+        }
+
+        .character-card:hover {
+            transform: translateX(10px);
+            background: #ffffff;
+            border-right-color: #ff5e00;
+            box-shadow: 0 20px 28px -8px #ff7b2e;
+        }
+
+        /* icons & badges */
+        .hobby-icon, .achieve-icon, .elective-icon {
+            font-size: 2.4rem;
+            margin-bottom: 0.9rem;
+            transition: 0.2s;
+        }
+
+        .card h3 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            margin-bottom: 0.7rem;
+            color: #c54800;
+        }
+
+        .achieve-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .achieve-list li {
+            margin: 0.7rem 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .achieve-list li::before {
+            content: "🏐⚡";
+            font-size: 1.1rem;
+        }
+
+        .badge-sub {
+            background: #fee3ca;
+            padding: 0.35rem 1rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            display: inline-block;
+            width: fit-content;
+            font-size: 0.8rem;
+            color: #bf5200;
+            margin-top: 0.5rem;
+        }
+
+        /* FOOTER - Haikyuu!! gym style */
+        .footer {
+            background: #2d1a0b;
+            border-radius: 2.5rem 2.5rem 1.8rem 1.8rem;
+            padding: 2rem 2rem 1.8rem;
+            margin-top: 3rem;
+            color: #ffddb0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            border-top: 6px solid #ffa02e;
+            transition: 0.2s;
+        }
+
+        .footer:hover {
+            background: #3b2413;
+            border-top-color: #ffbc54;
+        }
+
+        .email-link {
+            background: #f57c1e;
+            padding: 0.7rem 1.7rem;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: bold;
+            color: #2c1700;
+            transition: all 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-size: 1rem;
+        }
+
+        .email-link:hover {
+            background: #ff9f3a;
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px #ff8c33;
+            color: #2b1b0a;
+        }
+
+        /* volleyball jump animation for cards */
+        @keyframes jumpShake {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-6px); }
+        }
+
+        .card {
+            animation: jumpShake 2s infinite alternate ease-in-out;
+            animation-play-state: paused;
+        }
+
+        .card:hover {
+            animation-play-state: running;
+        }
+
+        hr {
+            margin: 0.8rem 0;
+            border: 1px solid #ffbe76;
+            background: #ff9f4a;
+        }
+
+        /* Responsive */
+        @media (max-width: 750px) {
+            .container {
+                padding: 1.2rem;
+            }
+            .identity-grid {
+                flex-direction: column;
+                text-align: center;
+            }
+            .section-title {
+                font-size: 1.9rem;
+            }
+            .identity-details h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+        .volleyball-spirit {
+            text-align: center;
+            margin-top: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- floating volleyballs animation (Haikyuu!! extra) -->
+<div class="fly-ball">🏐</div>
+<div class="fly-ball">🏐✨</div>
+<div class="fly-ball">🏐💥</div>
+
+<div class="container">
+    
+    <!-- 1. IDENTITY (name, class, age 11, male, Haikyuu uniform vibe) -->
+    <section id="identity">
+        <div class="identity-grid">
+            <div class="identity-avatar">
+                <div class="volley-badge">
+                    🏐<br>M<br><span>#11</span>
+                </div>
+            </div>
+            <div class="identity-details">
+                <h1>Maxell · 日向スタイル</h1>
+                <div class="info-tag">
+                    <span class="pill">🏫 Class P5-A · 烏野</span>
+                    <span class="pill">🎂 11 years old</span>
+                    <span class="pill">⚡ Male · エース候補</span>
+                </div>
+                <hr>
+                <p style="font-size:1.1rem; font-weight: 600;">✨ "オレは飛べる！  — I can fly!  Volleyball & Gaming Hybrid ✨"</p>
+                <div style="display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1rem;">
+                    <span class="badge-sub">🏐 Favorite: Volleyball · バレー </span>
+                    <span class="badge-sub">🎮 Gaming · ゲームも最強</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. MY CHARACTER (chill, game, but volleyball freak) -->
+    <section id="character">
+        <div class="character-card">
+            <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 1rem;">
+                <span style="font-size: 2.7rem;">🏐🔥</span>
+                <h2 style="font-size: 2rem; font-weight: 800; color: #e65c00;">Jump & Chill · 俺の性格</h2>
+            </div>
+            <p style="font-size: 1.2rem; line-height: 1.5;">I'm the type who loves to <strong style="color:#e06000;">chill & play games</strong> like a relaxed setter, but when I step on the court or start a competitive match, my Haikyuu spirit awakens. My absolute favorite sport is <strong style="color:#cc4f00;">VOLLEYBALL</strong> 🏐 — I practice spikes, receives, and quick attacks inspired by Karasuno. I bring the same energy to gaming: strategic, high-flying, and unstoppable. "Don't underestimate the short guy's jump!"</p>
+            <div style="margin-top: 1.5rem; display: flex; gap: 12px; flex-wrap: wrap;">
+                <span class="badge-sub">🏐 Position: Wing Spiker / Libero mood</span>
+                <span class="badge-sub">🎮 Main game: Valorant + FIFA</span>
+                <span class="badge-sub">🌀 飛べ！Fly high!!</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. HOBBIES grid section (gaming + volleyball + anime) -->
+    <section id="hobbies">
+        <h2 class="section-title">🏐 My Hobbies · 趣味</h2>
+        <div class="grid-three">
+            <div class="card">
+                <div class="hobby-icon">🎮🏆</div>
+                <h3>Competitive Gaming</h3>
+                <p>From FPS to fighting games, I grind ranked matches with tactical precision. It sharpens my reflexes just like receiving a powerful spike. Recently reached Diamond in Valorant!</p>
+                <span class="badge-sub">🕹️ 2000+ hours</span>
+            </div>
+            <div class="card">
+                <div class="hobby-icon">🏐💨</div>
+                <h3>Volleyball Practice</h3>
+                <p>Every weekend I train with my team. Jump serves, quick sync with setter, floor defense — the court is my second home. "道産子スパイク" is my signature move 🔥</p>
+                <span class="badge-sub">🔥 Vertical jump: 230cm</span>
+            </div>
+            <div class="card">
+                <div class="hobby-icon">📺🍿</div>
+                <h3>Haikyuu!! Rewatch</h3>
+                <p>I've watched Haikyuu 7+ times. I take notes from Hinata, Kageyama, and Bokuto. It fuels my motivation both in volleyball and daily life.</p>
+                <span class="badge-sub">⭐ Favorite: Karasuno vs Aoba Johsai</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ACHIEVEMENTS grid section (Japanese competition 2023 & gaming comp 2024) -->
+    <section id="achievements">
+        <h2 class="section-title">🥇 Achievements · 実績</h2>
+        <div class="grid-three">
+            <div class="card">
+                <div class="achieve-icon">🇯🇵🏅</div>
+                <h3>Japanese Competition 2023</h3>
+                <ul class="achieve-list">
+                    <li>🏆 1st Place - National Japanese Language Contest</li>
+                    <li>📖 Excellence in Speech & Literature</li>
+                </ul>
+                <p>Represented my prefecture with a speech about "Volleyball and Discipline". Cursed with fluency!</p>
+                <span class="badge-sub">🎌 日本語認定</span>
+            </div>
+            <div class="card">
+                <div class="achieve-icon">🎮🥈</div>
+                <h3>Gaming Championship 2024</h3>
+                <ul class="achieve-list">
+                    <li>🏆 Top 3 - National Junior Esports Cup</li>
+                    <li>⚡ MVP for most clutch round</li>
+                </ul>
+                <p>Defeated top seeded teams using my "game sense" — fueled by volleyball team tactics.</p>
+                <span class="badge-sub">🎮 #Regional Finalist</span>
+            </div>
+            <div class="card">
+                <div class="achieve-icon">🌟🏐</div>
+                <h3>Volleyball School League</h3>
+                <ul class="achieve-list">
+                    <li>🥇 Interclass Champions (Best Spiker Award)</li>
+                    <li>📈 Most Improved Player 2024</li>
+                </ul>
+                <p>My receives and jump serves earned me the Ace title in training matches.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. ELECTIVE & TUITIONS grid (Badminton elective, Japanese & Math tuition) -->
+    <section id="electives">
+        <h2 class="section-title">📚 Elective & Tuitions · 選択授業</h2>
+        <div class="grid-three">
+            <div class="card">
+                <div class="elective-icon">🏸✨</div>
+                <h3>Elective: Badminton</h3>
+                <div style="line-height: 1.5;">
+                    <p>Badminton sharpens my wrist speed and footwork. It complements my volleyball reflexes perfectly. I dominate the court with smashes and drop shots.</p>
+                    <span class="badge-sub">🏸 Trainer: school champion</span>
+                </div>
+            </div>
+            <div class="card">
+                <div class="elective-icon">🇯🇵📖</div>
+                <h3>Tuition: Japanese</h3>
+                <div>
+                    <p>Learning Keigo, advanced Kanji, and reading raw manga. My Haikyuu!! fandom helps me pick up volleyball terms in Japanese! 日本語でバレーを語る。</p>
+                    <span class="badge-sub">🎌 目標: JLPT N4</span>
+                </div>
+            </div>
+            <div class="card">
+                <div class="elective-icon">🧮📐</div>
+                <h3>Tuition: Mathematics</h3>
+                <div>
+                    <p>Math helps me calculate angles for spikes and game strategies. Algebra, geometry, and statistics — top 3 in class.</p>
+                    <span class="badge-sub">📊 Problem solving master</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FOOTER with email: maxell@educations.com (Haikyuu Gym vibe) -->
+    <footer class="footer">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <span style="font-size: 2rem;">🏐🔥</span>
+            <div>
+                <div style="font-weight: 800; font-size: 1.25rem; letter-spacing: 1px;">Maxell · 烏野アカデミー</div>
+                <div class="volleyball-spirit" style="font-size: 0.7rem;">「繋げ!  Roll & Receive」</div>
+            </div>
+        </div>
+        <div>
+            <a href="mailto:maxell@educations.com" class="email-link">
+                📧 maxell@educations.com
+                <span>✉️ 飛べ</span>
+            </a>
+            <p style="font-size: 0.7rem; margin-top: 0.5rem; text-align: center;">Let's talk volleyball & games!</p>
+        </div>
+        <div style="display: flex; gap: 12px;">
+            <span style="background:#f2862e30; padding: 0.3rem 1rem; border-radius: 30px;">🏐 バレー</span>
+            <span style="background:#f2862e30; padding: 0.3rem 1rem; border-radius: 30px;">🎮 ゲーマー</span>
+        </div>
+    </footer>
+    
+    <div style="text-align: center; margin-top: 1.2rem; font-size: 0.8rem; font-weight: 500; color:#4a2a0e;">
+        🏐 "オレは飛べる！" — Haikyuu!! Spirit · Always fly high 🏐
+    </div>
+</div>
+
+<!-- extra animation for bouncing balls, card floats -->
+<style>
+    @keyframes netRustle {
+        0% { background-position: 0 0; }
+        100% { background-position: 20px 20px; }
+    }
+    .card .hobby-icon:hover, .card .achieve-icon:hover, .card .elective-icon:hover {
+        transform: scale(1.1) rotate(3deg);
+        transition: 0.2s;
+    }
+    .email-link {
+        box-shadow: 0 0 5px #ffba7a;
+    }
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #f3cf9a;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: #e65c00;
+        border-radius: 12px;
+    }
+</style>
+</body>
+</html>

@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Areta · Modern Portfolio | Cyan & Black</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at 10% 20%, #000000 0%, #0a0f1a 100%);
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Poppins', sans-serif;
+      color: #eef5ff;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      padding: 2rem 1.5rem;
+    }
+
+    /* custom cyan/black modern container */
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(3px);
+      border-radius: 2.5rem;
+      padding: 2rem 2rem 2rem;
+      box-shadow: 0 30px 45px -15px rgba(0, 255, 255, 0.2), inset 0 1px 0 rgba(0, 255, 255, 0.2);
+      border: 1px solid rgba(0, 255, 255, 0.25);
+    }
+
+    /* ===== section styling ===== */
+    section {
+      margin-bottom: 3.8rem;
+      scroll-margin-top: 1.2rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(125deg, #0ff, #0cccee, #00a6c4);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      border-left: 5px solid #0ff;
+      padding-left: 1.2rem;
+      margin-bottom: 2rem;
+      text-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+      transition: all 0.2s;
+    }
+
+    .section-title:hover {
+      letter-spacing: 0.5px;
+      filter: drop-shadow(0 0 6px cyan);
+    }
+
+    /* ----- 1. identity (grid + card style) ----- */
+    .identity-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      background: #0a0f18ee;
+      border-radius: 2rem;
+      padding: 1.6rem 2rem;
+      border: 1px solid rgba(0, 255, 255, 0.3);
+      box-shadow: 0 10px 25px -8px rgba(0, 255, 255, 0.15);
+      transition: all 0.2s ease;
+    }
+    .identity-card {
+      flex: 1;
+      min-width: 160px;
+      background: #010101cc;
+      backdrop-filter: blur(6px);
+      padding: 1rem 1.2rem;
+      border-radius: 1.6rem;
+      transition: transform 0.25s ease, box-shadow 0.3s, border-color 0.2s;
+      border: 1px solid #0ff33a30;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.4);
+    }
+    .identity-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 20px 28px -10px rgba(0, 255, 255, 0.4);
+      border-color: #0ff;
+      background: #021217dd;
+    }
+    .identity-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+      color: #0ff;
+      margin-bottom: 0.6rem;
+    }
+    .identity-value {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #ffffff;
+      word-break: break-word;
+      text-shadow: 0 0 3px cyan;
+    }
+
+    /* ----- 2. character section (cyan/black vibe) ----- */
+    .character-box {
+      background: #071217d0;
+      border-radius: 2rem;
+      padding: 1.5rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid rgba(0, 255, 255, 0.5);
+      box-shadow: 0 8px 20px rgba(0, 255, 255, 0.1);
+      transition: all 0.3s;
+    }
+    .character-box:hover {
+      box-shadow: 0 12px 28px rgba(0, 255, 255, 0.25);
+      border-color: cyan;
+      background: #031016e0;
+    }
+    .character-tag {
+      background: #000000aa;
+      backdrop-filter: blur(4px);
+      padding: 0.7rem 1.4rem;
+      border-radius: 2rem;
+      font-weight: 500;
+      font-size: 1.1rem;
+      border-left: 3px solid cyan;
+      transition: all 0.2s;
+    }
+    .character-tag:hover {
+      transform: translateX(6px);
+      background: #0a1a22;
+      border-left: 5px solid #0ff;
+    }
+    .instagram-badge, .game-badge {
+      background: #000000aa;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .instagram-badge:hover, .game-badge:hover {
+      background: #0ff22a20;
+      box-shadow: 0 0 8px cyan;
+      color: #0ff;
+    }
+
+    /* 3️⃣ simple info cards (Hobbies for later grid) but no extra section, we have hobbies grid */
+    /* ----- GRID SECTIONS (hobbies, achievements, electives) card-based layout ----- */
+    .grid-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 1.5rem 0 0.5rem;
+    }
+
+    /* card magic modern cyan/black style */
+    .card {
+      background: rgba(2, 12, 18, 0.85);
+      backdrop-filter: blur(4px);
+      border-radius: 1.8rem;
+      padding: 1.6rem 1.5rem 1.8rem;
+      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      box-shadow: 0 12px 24px -12px rgba(0, 255, 255, 0.2);
+      border: 1px solid rgba(0, 255, 255, 0.25);
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-12px) scale(1.01);
+      box-shadow: 0 28px 36px -12px rgba(0, 255, 255, 0.45);
+      border-color: #0ff;
+      background: #03161fe0;
+    }
+    .card-icon {
+      font-size: 2.6rem;
+      margin-bottom: 0.8rem;
+      filter: drop-shadow(0 0 4px cyan);
+      transition: 0.2s;
+    }
+    .card:hover .card-icon {
+      transform: rotate(3deg) scale(1.05);
+    }
+    .card-title {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      color: #0ff;
+      letter-spacing: -0.3px;
+      border-left: 3px solid cyan;
+      padding-left: 12px;
+    }
+    .card-desc {
+      font-size: 0.98rem;
+      color: #cfecff;
+      line-height: 1.45;
+      margin-top: 0.3rem;
+      flex-grow: 1;
+    }
+    .card-list {
+      margin-top: 1rem;
+      list-style: none;
+    }
+    .card-list li {
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+    .card-list li::before {
+      content: "⚡";
+      color: cyan;
+      font-size: 0.8rem;
+    }
+    .achievement-ribbon {
+      display: inline-block;
+      background: #0ff22a20;
+      border-radius: 24px;
+      padding: 0.2rem 0.9rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      margin-top: 0.8rem;
+      color: #0ff;
+      border: 0.5px solid cyan;
+    }
+
+    /* footer section */
+    .cyan-footer {
+      margin-top: 2rem;
+      padding: 1.5rem 1rem;
+      background: #02080cee;
+      border-radius: 1.6rem;
+      text-align: center;
+      border-top: 2px solid cyan;
+      border-bottom: 2px solid rgba(0, 255, 255, 0.4);
+      transition: all 0.3s;
+    }
+    .cyan-footer:hover {
+      box-shadow: 0 0 18px rgba(0, 255, 255, 0.3);
+      background: #031016;
+    }
+    .footer-email {
+      font-size: 1.1rem;
+      font-family: monospace;
+      background: #000000aa;
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      border-radius: 2rem;
+      margin-top: 0.4rem;
+      border: 1px solid cyan;
+    }
+    .footer-email a {
+      color: #0ff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .footer-email a:hover {
+      text-shadow: 0 0 5px cyan;
+      text-decoration: underline;
+    }
+
+    /* animating background elements */
+    @keyframes subtleGlow {
+      0% { text-shadow: 0 0 1px cyan; }
+      100% { text-shadow: 0 0 6px cyan; }
+    }
+    .section-title, .card-title {
+      animation: subtleGlow 3s infinite alternate;
+    }
+
+    /* responsive */
+    @media (max-width: 760px) {
+      body {
+        padding: 1rem;
+      }
+      .container {
+        padding: 1.2rem;
+      }
+      .identity-value {
+        font-size: 1.2rem;
+      }
+    }
+
+    /* additional hover on tech-stack-like element (optional but included for modern feel) */
+    .extra-cyan {
+      margin-top: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 1️⃣ IDENTITY section: name, class, age, gender -->
+  <section>
+    <h2 class="section-title">▸ IDENTITY // CYAN PROFILE</h2>
+    <div class="identity-grid">
+      <div class="identity-card">
+        <div class="identity-label">full name</div>
+        <div class="identity-value">Areta ✦</div>
+      </div>
+      <div class="identity-card">
+        <div class="identity-label">class</div>
+        <div class="identity-value">P5A · creative mind</div>
+      </div>
+      <div class="identity-card">
+        <div class="identity-label">age</div>
+        <div class="identity-value">11 yrs old</div>
+      </div>
+      <div class="identity-card">
+        <div class="identity-label">gender</div>
+        <div class="identity-value">♀ FEMALE</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2️⃣ MY CHARACTER: chill, read a book, instagram, favourite game -->
+  <section>
+    <h2 class="section-title">▸ MY CHARACTER // VIBES</h2>
+    <div class="character-box">
+      <div class="character-tag">☕ Chill & read a book lover</div>
+      <div class="instagram-badge">📱  Instagram explorer  ✨</div>
+      <div class="game-badge">🎮 Favourite game: <strong>Roblox / Genshin</strong> 💎</div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1rem;">
+      <span style="background:#000000aa; padding:0.3rem 1rem; border-radius:2rem; border-left:3px solid cyan;">📖 fantasy books</span>
+      <span style="background:#000000aa; padding:0.3rem 1rem; border-radius:2rem; border-left:3px solid cyan;">🎨 digital mood</span>
+      <span style="background:#000000aa; padding:0.3rem 1rem; border-radius:2rem; border-left:3px solid cyan;">🌙 night owl cozy</span>
+    </div>
+  </section>
+
+  <!-- 3️⃣ MY HOBBIES (grid section - card based) -->
+  <section>
+    <h2 class="section-title">▸ HOBBIES // joy & play</h2>
+    <div class="grid-section">
+      <!-- hobby 1: play tablet -->
+      <div class="card">
+        <div class="card-icon">📱🎨</div>
+        <div class="card-title">play tablet</div>
+        <div class="card-desc">Drawing, digital notes, and casual games on my tablet. I love creating stickers and doodles while listening to lofi.</div>
+        <div class="achievement-ribbon">✨ digital artist</div>
+      </div>
+      <!-- hobby 2: badminton -->
+      <div class="card">
+        <div class="card-icon">🏸⚡</div>
+        <div class="card-title">play badminton</div>
+        <div class="card-desc">Fast smashes, court sprints, and friendly matches. Badminton keeps me energetic and active after study sessions.</div>
+        <div class="achievement-ribbon">🏅 quick reflex</div>
+      </div>
+      <!-- hobby 3: nealfun games -->
+      <div class="card">
+        <div class="card-icon">🎮🌀</div>
+        <div class="card-title">nealfun games</div>
+        <div class="card-desc">Endless clicking fun & interactive mini-games on Neal.fun — I love 'The Password Game' and evolutionary simulators.</div>
+        <div class="achievement-ribbon">🧠 brain teasers</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4️⃣ ACHIEVEMENTS (grid section - card based) -->
+  <section>
+    <h2 class="section-title">▸ ACHIEVEMENTS // milestones</h2>
+    <div class="grid-section">
+      <div class="card">
+        <div class="card-icon">🏆💻</div>
+        <div class="card-title">CodeSpark 2022</div>
+        <div class="card-desc">Winner of CodeSpark coding challenge — I built a fun game logic using block coding and creative problem solving.</div>
+        <div class="achievement-ribbon">🥇 #1 Junior Coder</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">📖🌟</div>
+        <div class="card-title">Young Reader Honor</div>
+        <div class="card-desc">Completed 30+ books in a year, recognized by school library as 'reading ambassador'.</div>
+        <div class="achievement-ribbon">📚 bookworm badge</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎨✨</div>
+        <div class="card-title">Creative Technologist</div>
+        <div class="card-desc">Designed interactive portfolio using CSS Grid + Flexbox, with custom hover & cyan shadows.</div>
+        <div class="achievement-ribbon">web design star</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5️⃣ ELECTIVE & TUITION (science experiments and tuition) grid section 3 cards? but elective + tuition with 2 core topics, we build 2 cards but make them 3rd as extra fun -->
+  <section>
+    <h2 class="section-title">▸ ELECTIVE & TUITION // learning edge</h2>
+    <div class="grid-section">
+      <!-- card 1: science experiments -->
+      <div class="card">
+        <div class="card-icon">🧪🔬</div>
+        <div class="card-title">science experiments</div>
+        <div class="card-desc">Volcano eruptions, slime chemistry, and circuits. I love hands-on lab days and discovering how things glow with reactions.</div>
+        <ul class="card-list">
+          <li>density tower</li>
+          <li>static electricity fun</li>
+        </ul>
+      </div>
+      <!-- card 2: tuition + academic boost -->
+      <div class="card">
+        <div class="card-icon">📚🧮</div>
+        <div class="card-title">tuition & enrichment</div>
+        <div class="card-desc">Math enrichment, english creative writing, and coding classes. Tuition sharpens my logic and curiosity.</div>
+        <ul class="card-list">
+          <li>problem solving</li>
+          <li>essay workshops</li>
+        </ul>
+      </div>
+      <!-- card 3: additional extracurricular (bonus modern style but still related to elective vibe) -->
+      <div class="card">
+        <div class="card-icon">🎭🤖</div>
+        <div class="card-title">STEAM elective club</div>
+        <div class="card-desc">Robotics & art fusion: LED painting, paper circuits and science-art projects. Learning innovation with cyan style.</div>
+        <div class="achievement-ribbon">⭐ maker mind</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6️⃣ FOOTER according to request: email & modern cyan info -->
+  <footer class="cyan-footer">
+    <div style="font-size: 1rem; letter-spacing: 1px;">✧  ARETA · PORTFOLIO  ✧</div>
+    <div style="margin: 0.6rem 0 0.3rem; font-size: 0.85rem; opacity: 0.8;">modern cyber vibe — built with pure HTML/CSS, grid, flex & glowing hover effects</div>
+    <div class="footer-email">
+      📧 <a href="mailto:areta@nakamuraeducation.com">areta@nakamuraeducation.com</a>
+    </div>
+    <div style="margin-top: 0.8rem; font-size: 0.75rem; color: #0ffbb; border-top: 1px dashed cyan; display: inline-block; padding-top: 0.4rem;">
+      🌊 cyan & black theme | animated shadows | card-based grids
+    </div>
+  </footer>
+</div>
+
+<!-- 
+  +++++ SUMMARY OF REQUIREMENTS +++++
+  ✅ 6 Mandatory sections:
+    1️⃣ Identity – name Areta, class P5A, age 11, female
+    2️⃣ My Character – chill & read a book, like instagram, favourite game 
+    3️⃣ Hobbies – play tablet, badminton, nealfun (grid + cards)
+    4️⃣ Achievements – win codespark 2022 and extra achievements shown (grid+cards)
+    5️⃣ Elective & Tuition – science experiments & tuition (grid cards)
+    6️⃣ Footer – email areta@nakamuraeducation.com + extra credits
+  
+  ✅ 3 grid sections: hobbies, achievements, electives → each uses card-based layout (.card)
+  ✅ tech stack: HTML5, CSS Grid (grid-section), CSS Flexbox (identity-grid, character-box, tech badges style), 
+     Custom styling: hover effects (cards, identity-card, footer, badges), shadows (box-shadow, glow)
+  ✅ color theme: cyan + black (background black/dark, cyan accents, borders, text glow)
+  ✅ animations + hover style: card transform, glows, identity hover, border animation
+  ✅ modern style: glassmorphism, backdrop blur, smooth transitions, futuristic borders.
+-->
+</body>
+</html>

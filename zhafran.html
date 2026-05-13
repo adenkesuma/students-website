@@ -1,0 +1,528 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Zhafran // Cyber Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 30%, #0a0a1f, #020108);
+            font-family: 'Inter', 'Segoe UI', system-ui, 'Orbitron', monospace;
+            color: #eef5ff;
+            line-height: 1.4;
+            scroll-behavior: smooth;
+        }
+
+        /* custom cyber scroll */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f0b1f;
+            border-left: 1px solid #00f7ff30;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0afff0;
+            border-radius: 10px;
+            box-shadow: 0 0 6px #0afff0;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff33cc;
+            box-shadow: 0 0 10px #ff33cc;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 2rem 1.5rem;
+        }
+
+        /* Animations */
+        @keyframes glitchIn {
+            0% {
+                opacity: 0;
+                transform: translateY(25px) skewX(-2deg);
+                filter: blur(4px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) skewX(0);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes neonPulse {
+            0% {
+                text-shadow: 0 0 2px cyan, 0 0 5px #0afff0;
+            }
+            100% {
+                text-shadow: 0 0 8px cyan, 0 0 15px #ff44cc;
+            }
+        }
+
+        section {
+            margin-bottom: 4rem;
+            animation: glitchIn 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.1) forwards;
+            opacity: 0;
+        }
+
+        section:nth-child(1) { animation-delay: 0.05s; }
+        section:nth-child(2) { animation-delay: 0.12s; }
+        section:nth-child(3) { animation-delay: 0.2s; }
+        section:nth-child(4) { animation-delay: 0.28s; }
+        section:nth-child(5) { animation-delay: 0.36s; }
+        section:nth-child(6) { animation-delay: 0.44s; }
+
+        h2 {
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.6rem;
+            letter-spacing: 2px;
+            background: linear-gradient(115deg, #0afff0, #ff33cc, #ffcc00);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            display: inline-block;
+            border-left: 4px solid #0afff0;
+            padding-left: 1rem;
+            text-transform: uppercase;
+            backdrop-filter: blur(2px);
+            transition: 0.2s;
+        }
+        h2:hover {
+            animation: neonPulse 0.4s ease-in-out infinite alternate;
+        }
+
+        /* card base (cyberpunk glass) */
+        .card {
+            background: rgba(8, 6, 22, 0.65);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(10, 255, 240, 0.3);
+            border-radius: 28px;
+            padding: 1.6rem 1.4rem;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+            box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.6), 0 0 0px 0px #0afff0 inset;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.01);
+            border-color: #ff33cc;
+            box-shadow: 0 20px 32px -12px #ff33cc40, 0 0 12px rgba(10, 255, 240, 0.4);
+            background: rgba(12, 8, 32, 0.8);
+        }
+
+        /* Grid sections: hobbies, achievements, electives */
+        .grid-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        /* identity card (cyber hero) */
+        .identity-card {
+            background: rgba(2, 1, 18, 0.7);
+            backdrop-filter: blur(14px);
+            border-radius: 2rem;
+            padding: 2rem 2rem;
+            border: 1px solid #0afff0;
+            box-shadow: 0 0 18px rgba(10, 255, 240, 0.3);
+            transition: 0.3s;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.8rem;
+        }
+        .identity-card:hover {
+            border-color: #ff33cc;
+            box-shadow: 0 0 28px #ff33cc60, 0 12px 30px -6px black;
+            transform: translateY(-3px);
+        }
+        .identity-text h1 {
+            font-size: 3.2rem;
+            font-family: 'Orbitron', monospace;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0afff0, #ff66cc);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .badge-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+            margin: 0.8rem 0 0.2rem;
+        }
+        .badge {
+            background: rgba(10, 255, 240, 0.12);
+            border: 0.5px solid #0afff0;
+            padding: 0.4rem 1.2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            font-family: monospace;
+            transition: 0.2s;
+        }
+        .badge:hover {
+            background: #ff33cc20;
+            border-color: #ff33cc;
+            letter-spacing: 0.5px;
+            box-shadow: 0 0 6px #ff33cc;
+        }
+        .personality-tag {
+            background: #0f0b1fcc;
+            border-left: 4px solid #0afff0;
+            padding: 1rem 1.6rem;
+            border-radius: 40px;
+            max-width: 420px;
+            backdrop-filter: blur(8px);
+        }
+        .personality-tag p {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        .highlight {
+            color: #0afff0;
+            text-shadow: 0 0 3px cyan;
+            font-weight: 700;
+        }
+
+        /* list styles for achievements / electives */
+        .achievement-list, .elective-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .achievement-list li, .elective-list li {
+            margin-bottom: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-bottom: 1px dashed rgba(10, 255, 240, 0.2);
+            padding-bottom: 6px;
+        }
+        .achievement-list li::before {
+            content: "⚡";
+            font-size: 1rem;
+            color: #0afff0;
+            text-shadow: 0 0 2px cyan;
+        }
+        .elective-list li::before {
+            content: "🔮";
+            font-size: 0.9rem;
+        }
+        .card-icon {
+            font-size: 2.2rem;
+            filter: drop-shadow(0 0 4px cyan);
+        }
+        .card h3 {
+            font-size: 1.5rem;
+            font-family: 'Orbitron', monospace;
+            font-weight: 600;
+            background: linear-gradient(145deg, #f2f, #0afff0);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hobby-tag {
+            background: #0afff010;
+            border: 1px solid #0afff070;
+            border-radius: 20px;
+            padding: 0.2rem 1rem;
+            width: fit-content;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .hobby-tag:hover {
+            background: #ff33cc30;
+            border-color: #ff33cc;
+            transform: translateX(6px);
+        }
+
+        /* footer cyber style */
+        .footer {
+            margin-top: 3rem;
+            padding: 2rem 2rem 1.5rem;
+            border-radius: 2rem;
+            background: #03001caa;
+            backdrop-filter: blur(16px);
+            border-top: 2px solid #0afff0;
+            border-bottom: 1px solid #ff33cc80;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .footer a {
+            color: #0afff0;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px dashed transparent;
+        }
+        .footer a:hover {
+            color: #ff66ff;
+            text-shadow: 0 0 4px magenta;
+            border-bottom-color: #ff33cc;
+            transform: translateY(-2px);
+        }
+        .copy {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            font-family: monospace;
+        }
+
+        /* responsive */
+        @media (max-width: 780px) {
+            .container {
+                padding: 1rem 1.2rem;
+            }
+            .identity-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            h2 {
+                font-size: 1.5rem;
+            }
+            .identity-text h1 {
+                font-size: 2.3rem;
+            }
+        }
+
+        .glow-text {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .neon-border-card {
+            transition: all 0.25s;
+        }
+        /* extra glitchy background effect */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: repeating-linear-gradient(0deg, rgba(0,255,240,0.02) 0px, rgba(0,255,240,0.02) 2px, transparent 2px, transparent 8px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .container {
+            position: relative;
+            z-index: 2;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- 1. Identity Section (name, class, age, gender) -->
+    <section>
+        <div class="identity-card">
+            <div class="identity-text">
+                <h1>🤖ZHAFRAN👾</h1>
+                <div class="badge-group">
+                    <div class="badge">📡 CLASS P5A</div>
+                    <div class="badge">⚡ AGE: 11 CYCLES</div>
+                    <div class="badge">♂️ GENDER: MALE</div>
+                </div>
+                <div style="margin-top: 0.8rem;">
+                    <p>🔮 <span class="highlight">Nakamura Cadet</span> | Athlete | Creator | Gamer</p>
+                </div>
+            </div>
+            <div class="personality-tag">
+                <p>🧬 "RELAX & CHILL // HANGOUT WITH FRIENDS // SPORTS VIBE"<br>
+                🏀 <span class="highlight">Basketball</span> is my weapon • 🎮 Favorite game: <span class="highlight">REC ROOM</span></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. My Character & Personality (mandatory 2nd section) -->
+    <section>
+        <h2>⟢ CHARACTER PROTOCOL</h2>
+        <div class="grid-section">
+            <div class="card">
+                <div class="card-icon">🌀🧘</div>
+                <h3>Relaxed Mind</h3>
+                <p>I thrive in chill mode — hanging out with friends, laughing, and keeping a laid-back aura. Stress? Not on my radar.</p>
+                <div class="hobby-tag">✨ low key energy</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">🏀⚡</div>
+                <h3>Sports Gladiator</h3>
+                <p>Basketball is my passion. I bring hustle on court, love team plays, and sweat is my trophy.</p>
+                <div class="hobby-tag">🔥 2x finalist</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">🎮🕹️</div>
+                <h3>Rec Room Enthusiast</h3>
+                <p>My ultimate gaming universe: Rec Room. Social, creative, competitive — I build, play, and explore with friends.</p>
+                <div class="hobby-tag">👾 avatar: Zhafran_Neon</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Hobbies (grid card-based) -->
+    <section>
+        <h2>⎚ HOBBIES // LOADOUT</h2>
+        <div class="grid-section">
+            <div class="card">
+                <div class="card-icon">🏀🔥</div>
+                <h3>Basketball</h3>
+                <p>From shooting drills to full-court matches, basketball fuels my fire. I train hard to improve daily.</p>
+                <div class="hobby-tag">🏀 shooting guard</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">🎮🌌</div>
+                <h3>Gaming</h3>
+                <p>Rec Room, creative modes, adventures — I love connecting with global players and creating levels.</p>
+                <div class="hobby-tag">🎮 #1 Rec Room fan</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">📖🧠</div>
+                <h3>Reading & Learning</h3>
+                <p>Knowledge is power. I explore fantasy, science, and tech articles. Always curious.</p>
+                <div class="hobby-tag">🔍 Koobits master</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">🌍🔭</div>
+                <h3>Exploring</h3>
+                <p>New places, hidden spots, outdoor adventures — every day is an expedition.</p>
+                <div class="hobby-tag">🗺️ thrill seeker</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Achievements (grid card layout) -->
+    <section>
+        <h2>🏆 ACHIEVEMENT UNLOCKED</h2>
+        <div class="grid-section">
+            <div class="card">
+                <div class="card-icon">🏀🥈</div>
+                <h3>Basketball Cups</h3>
+                <ul class="achievement-list">
+                    <li>2nd place — Basketball internal competition</li>
+                    <li>1st place — Mini internal competition</li>
+                    <li>2nd place — Achilles Basketball Cup</li>
+                    <li>2nd place — MBA Basketball competition</li>
+                    <li>2nd place — Winner Plus Basketball cup</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-icon">📘🥇</div>
+                <h3>Academic & Martial</h3>
+                <ul class="achievement-list">
+                    <li>1st place — Koobits Mission Skills</li>
+                    <li>1st place — Jujitsu competition</li>
+                </ul>
+                <div class="hobby-tag">⚡ gold standard</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">💎🏅</div>
+                <h3>Consistency Crown</h3>
+                <p>Multiple silver medals in high-level basketball tournaments, academic brilliance, and a jujitsu champion. Dedication over everything.</p>
+                <div class="hobby-tag">🏆 7+ podiums</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Electives & Tuition (grid card) -->
+    <section>
+        <h2>⚙️ ELECTIVES & TUITION MATRIX</h2>
+        <div class="grid-section">
+            <div class="card">
+                <div class="card-icon">🏀📈</div>
+                <h3>Basketball Tuition</h3>
+                <p>Extra elite training: footwork, game strategy, and conditioning. Pushing limits.</p>
+                <div class="hobby-tag">🏀 pro-level grind</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">📚🔬</div>
+                <h3>Academic Tuition</h3>
+                <p>Math, Science, English — mastering core subjects to excel in class P5A.</p>
+                <div class="hobby-tag">🧪 honor student path</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">♟️🧩</div>
+                <h3>Chess Elective</h3>
+                <p>Strategic warfare on 64 squares. Improves critical thinking and patience.</p>
+                <div class="hobby-tag">♟️ ELO climber</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">⛹️‍♂️🎯</div>
+                <h3>Basketball Elective</h3>
+                <p>School’s basketball club: scrimmages, skills contests, team bonding.</p>
+                <div class="hobby-tag">🔥 5v5 warrior</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">🤖✨</div>
+                <h3>SMLONE Elective</h3>
+                <p>Next-level design & media: digital storytelling, creative tech, content production.</p>
+                <div class="hobby-tag">🎨 cyber creator</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Final mandatory section: Cyber Vision / "MY FUTURE DRIVE" - extra modern storytelling -->
+    <section>
+        <h2>⋆⍟ CYBER VISION // DREAMLOG</h2>
+        <div class="grid-section">
+            <div class="card">
+                <div class="card-icon">🏀💫</div>
+                <h3>Pro Athlete Dream</h3>
+                <p>My long-term goal: become a professional basketball player or coach. I want to inspire young athletes.</p>
+                <div class="hobby-tag">🔮 relentless hustle</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">🎮🕶️</div>
+                <h3>Game Creator</h3>
+                <p>Build immersive experiences in Rec Room and beyond — merge sports and gaming into new dimensions.</p>
+                <div class="hobby-tag">👾 indie dev spirit</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">💎🧘</div>
+                <h3>Balanced Legend</h3>
+                <p>Stay chill, enjoy friendships, keep competing — my code of life. "Relax but rise."</p>
+                <div class="hobby-tag">⚡ zhafran ethos</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer email + cyber signature -->
+    <footer class="footer">
+        <div>
+            <p style="font-weight: 700; font-size: 1.3rem; letter-spacing: 1px;">ZHAFRAN // NEO-TOKYO</p>
+            <p style="font-family: monospace; font-size: 0.75rem; opacity: 0.7;">“Chill Energy • Cyber Heart • Basketball Soul”</p>
+        </div>
+        <div>
+            <a href="mailto:zhafran@nakamuraeducation.com" class="email-link">📡 zhafran@nakamuraeducation.com</a>
+            <div class="copy" style="margin-top: 8px;">&copy; 2125 — ZHAFRAN | HTML5 + CSS GRID + FLEX | CYBER EDITION</div>
+        </div>
+        <div>
+            <span style="font-size: 1.8rem; filter: drop-shadow(0 0 4px cyan);">🏀 🎮 ♟️ 🤖</span>
+        </div>
+    </footer>
+</div>
+</body>
+</html>
